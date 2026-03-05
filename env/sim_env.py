@@ -16,6 +16,7 @@ def create_obstacle_sparse_env():
     # Terrain
     terrain = TerrainImporterCfg(
         prim_path="/World/obstacleTerrain",
+        num_envs=1,
         terrain_type="generator",
         terrain_generator=TerrainGeneratorCfg(
             seed=0,
@@ -41,6 +42,7 @@ def create_obstacle_medium_env():
     # Terrain
     terrain = TerrainImporterCfg(
         prim_path="/World/obstacleTerrain",
+        num_envs=1,
         terrain_type="generator",
         terrain_generator=TerrainGeneratorCfg(
             seed=0,
@@ -67,6 +69,7 @@ def create_obstacle_dense_env():
     # Terrain
     terrain = TerrainImporterCfg(
         prim_path="/World/obstacleTerrain",
+        num_envs=1,
         terrain_type="generator",
         terrain_generator=TerrainGeneratorCfg(
             seed=0,

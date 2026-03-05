@@ -98,8 +98,12 @@ class CommandsCfg:
     """Command specifications for the MDP."""
     base_vel_cmd = mdp.UniformVelocityCommandCfg(
         asset_name="unitree_go2",
-        resampling_time_range=(0.0, 0.0),
+        # resampling_time_range=(0.0, 0.0),
+        resampling_time_range=(1.0, 5.0),
+        rel_heading_envs=1.0,
+        rel_standing_envs=0.0, 
         debug_vis=True,
+        heading_control_stiffness=0.0,
         ranges=mdp.UniformVelocityCommandCfg.Ranges(
             lin_vel_x=(0.0, 0.0), lin_vel_y=(0.0, 0.0), ang_vel_z=(0.0, 0.0), heading=(0, 0)
         ),
@@ -157,7 +161,12 @@ class Go2RSLEnvCfg(ManagerBasedRLEnvCfg):
         self.sim.dt = 0.005  # sim step every 
         self.sim.render_interval = self.decimation  
         self.sim.disable_contact_processing = True
-        self.sim.render.antialiasing_mode = None
+        # self.sim.render.antialiasing_mode = None
+        sim_render_cfg = getattr(self.sim, "render", None)
+        if sim_render_cfg is not None and hasattr(sim_render_cfg, "antialiasing_mode"):
+            sim_render_cfg.antialiasing_mode = None
+        elif hasattr(self.sim, "antialiasing_mode"):
+            self.sim.antialiasing_mode = None
         # self.sim.physics_material = self.scene.terrain.physics_material
 
         # settings for rsl env control
